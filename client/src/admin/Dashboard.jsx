@@ -11,6 +11,8 @@ export default function Dashboard() {
   const [products, setProducts] = useState([]);
   const [offers, setOffers] = useState([]);
   const [enquiries, setEnquiries] = useState([]);
+  const [feedback, setFeedback] = useState([]);
+  const [fbSummary, setFbSummary] = useState({ total: 0, average: 0, unread: 0 });
   const [stats, setStats] = useState({ totalProducts: 0, activeOffers: 0, totalEnquiries: 0, pendingEnquiries: 0 });
   const [form, setForm] = useState(emptyProduct);
   const [editingId, setEditingId] = useState(null);
@@ -22,14 +24,16 @@ export default function Dashboard() {
   async function loadDashboard() {
     setLoading(true);
     try {
-      const [s, p, o, e] = await Promise.all([
+      const [s, p, o, e, f] = await Promise.all([
         api.get("/enquiries/stats"), api.get("/products/admin/all"),
-        api.get("/offers/admin/all"), api.get("/enquiries")
+        api.get("/offers/admin/all"), api.get("/enquiries"), api.get("/feedback")
       ]);
       setStats(s.data.stats);
       setProducts(p.data.products || []);
       setOffers(o.data.offers || []);
       setEnquiries(e.data.enquiries || []);
+      setFeedback(f.data.feedback || []);
+      setFbSummary(f.data.summary || { total: 0, average: 0, unread: 0 });
     } catch (error) {
       setMessage(errMsg(error, "Could not load dashboard data. Please sign in again if your session expired."));
     } finally { setLoading(false); }
@@ -72,6 +76,10 @@ export default function Dashboard() {
   const changeEnquiryStatus = (id, status) => run(() => api.patch(`/enquiries/${id}/status`, { status }), "Enquiry status updated.", "Could not update enquiry.");
   const removeEnquiry = id => window.confirm("Delete this enquiry?") && run(() => api.delete(`/enquiries/${id}`), "Enquiry deleted.", "Could not delete enquiry.");
 
+  const toggleFeedbackRead = fb => run(() => api.patch(`/feedback/${fb._id}/read`, { read: !fb.read }), "Feedback updated.", "Could not update feedback.");
+  const removeFeedback = id => window.confirm("Delete this feedback?") && run(() => api.delete(`/feedback/${id}`), "Feedback deleted.", "Could not delete feedback.");
+  const stars = n => "★".repeat(n) + "☆".repeat(5 - n);
+
   function logout() { localStorage.removeItem("aks_admin_token"); navigate("/admin/login"); }
   const setP = k => e => setForm({ ...form, [k]: e.target.value });
   const setO = k => e => setOfferForm({ ...offerForm, [k]: e.target.value });
@@ -95,6 +103,8 @@ export default function Dashboard() {
         <div><small>ACTIVE OFFERS</small><b>{stats.activeOffers}</b></div>
         <div><small>TOTAL ENQUIRIES</small><b>{stats.totalEnquiries}</b></div>
         <div><small>NEW ENQUIRIES</small><b>{stats.pendingEnquiries}</b></div>
+        <div><small>AVG RATING</small><b>{fbSummary.total ? `${fbSummary.average} ★` : "–"}</b></div>
+        <div><small>NEW FEEDBACK</small><b>{fbSummary.unread}</b></div>
       </div>}
     </section>
 
@@ -173,6 +183,23 @@ export default function Dashboard() {
         </div>
       </div>)}
       {!enquiries.length && <p>No customer enquiries yet.</p>}
+    </section>
+
+    <section className="admin-panel">
+      <h2>Customer feedback ({feedback.length}){fbSummary.total > 0 && ` · average ${fbSummary.average} / 5`}</h2>
+      {feedback.map(fb => <div className="admin-row enquiry-row" key={fb._id}>
+        <div>
+          <b><span className="fb-stars" aria-label={`${fb.rating} out of 5 stars`}>{stars(fb.rating)}</span> {fb.name || "Anonymous"} {!fb.read && <em className="badge">New</em>}</b>
+          {fb.phone && <small>Phone: <a href={`tel:${fb.phone}`}>{fb.phone}</a></small>}
+          {fb.message && <p>{fb.message}</p>}
+          <small>{new Date(fb.createdAt).toLocaleString("en-IN")}</small>
+        </div>
+        <div className="row-actions">
+          <button className="mini-button" onClick={() => toggleFeedbackRead(fb)}>{fb.read ? "Mark as new" : "Mark as read"}</button>
+          <button className="delete-button" onClick={() => removeFeedback(fb._id)}>Delete</button>
+        </div>
+      </div>)}
+      {!feedback.length && <p>No feedback yet. Share the feedback page with your customers.</p>}
     </section>
   </main>;
 }

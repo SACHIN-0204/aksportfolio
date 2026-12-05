@@ -216,3 +216,15 @@ body{font-size:16px;line-height:1.5}
 .product-card.out-of-stock .product-image{opacity:.5;filter:grayscale(.6)}
 .stock-tag{display:inline-flex;align-items:center;min-height:46px;padding:0 14px;background:#eee;color:#666;font-size:13px;font-weight:700}
 .badge.out{background:#fbe6e3;color:#a02b20}
+
+/* feedback */
+.feedback-form{max-width:560px}
+.star-field{border:0;padding:0;margin:0}
+.star-field legend{font-size:13px;font-weight:700;color:#4a3a34;margin-bottom:8px;padding:0}
+.stars{display:flex;gap:4px}
+.star{border:0;background:none;color:#cdb9ac;cursor:pointer;min-width:52px;min-height:52px;display:grid;place-items:center;padding:0}
+.star.on{color:#F2A01B}
+.star-label{display:block;min-height:22px;margin-top:4px;font-size:14px;font-weight:700;color:var(--brand2)}
+.hp-field{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0}
+.fb-stars{color:#C9700C;letter-spacing:2px;margin-right:6px}
+.feedback-page .hero-actions{margin-top:24px}

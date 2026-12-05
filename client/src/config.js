@@ -22,6 +22,7 @@ export const store = {
   closeHour: Number(env.VITE_STORE_CLOSE_HOUR ?? 22),
   mapUrl: env.VITE_STORE_MAP_URL || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`,
   upi: env.VITE_STORE_UPI || "",
+  reviewUrl: env.VITE_STORE_REVIEW_URL || "", // your Google review link; shown after a happy 4-5 star rating
   delivery: env.VITE_STORE_DELIVERY || "",       // e.g. "Free home delivery within 3 km above ₹300"
   deliveryHi: env.VITE_STORE_DELIVERY_HI || ""   // optional Hindi version
 };

@@ -12,6 +12,7 @@ import authRoutes from "./routes/authRoutes.js";
 import productRoutes from "./routes/productRoutes.js";
 import offerRoutes from "./routes/offerRoutes.js";
 import enquiryRoutes from "./routes/enquiryRoutes.js";
+import feedbackRoutes from "./routes/feedbackRoutes.js";
 import { notFound, errorHandler } from "./middleware/errorHandler.js";
 
 const envPaths = [
@@ -50,11 +51,16 @@ app.use("/api/enquiries", (req, res, next) => req.method === "POST"
   ? rateLimit({ windowMs: 60 * 60 * 1000, limit: 10, message: { message: "Too many enquiries. Please try again later." } })(req, res, next)
   : next());
 
+app.use("/api/feedback", (req, res, next) => req.method === "POST"
+  ? rateLimit({ windowMs: 60 * 60 * 1000, limit: 10, message: { message: "Too many submissions. Please try again later." } })(req, res, next)
+  : next());
+
 app.get("/api/health", (_req, res) => res.json({ status: "ok", service: "Abhishek Kirana Store API" }));
 app.use("/api/auth", authRoutes);
 app.use("/api/products", productRoutes);
 app.use("/api/offers", offerRoutes);
 app.use("/api/enquiries", enquiryRoutes);
+app.use("/api/feedback", feedbackRoutes);
 app.use("/api", notFound);
 
 // Serve the built React app from the same server (run `npm run build` first)

@@ -3,9 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "engines": {
-    "node": ">=20"
-  },
+  "engines": { "node": ">=20" },
   "scripts": {
     "dev": "concurrently -k -n api,web -c green,cyan \"nodemon server/server.js\" \"vite client\"",
     "dev:api": "nodemon server/server.js",
@@ -13,12 +11,14 @@
     "build": "vite build client",
     "start": "node server/server.js",
     "seed:admin": "node server/scripts/seedAdmin.js",
-    "seed:products": "node server/scripts/seedProducts.js"
+    "seed:products": "node server/scripts/seedProducts.js",
+    "import:products": "node server/scripts/importProducts.js",
+    "export:products": "node server/scripts/exportProducts.js"
   },
   "dependencies": {
     "axios": "^1.7.9",
     "bcryptjs": "^2.4.3",
-    "compression": "^1.8.2",
+    "compression": "^1.7.5",
     "cors": "^2.8.5",
     "dotenv": "^16.4.7",
     "express": "^4.21.2",

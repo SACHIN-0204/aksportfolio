@@ -11,6 +11,7 @@ import Offers from "./pages/Offers";
 import Contact from "./pages/Contact";
 import NotFound from "./pages/NotFound";
 import Basket from "./pages/Basket";
+import Feedback from "./pages/Feedback";
 import { BasketProvider } from "./context/BasketContext";
 import { LangProvider } from "./context/LangContext";
 
@@ -26,6 +27,7 @@ export default function App() {
     <Route path="/products" element={<PublicLayout><Products/></PublicLayout>}/>
     <Route path="/offers" element={<PublicLayout><Offers/></PublicLayout>}/>
     <Route path="/basket" element={<PublicLayout><Basket/></PublicLayout>}/>
+    <Route path="/feedback" element={<PublicLayout><Feedback/></PublicLayout>}/>
     <Route path="/contact" element={<PublicLayout><Contact/></PublicLayout>}/>
     <Route path="/admin/login" element={<AdminLogin/>}/>
     <Route path="/admin" element={<ProtectedRoute><Dashboard/></ProtectedRoute>}/>

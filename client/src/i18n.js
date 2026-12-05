@@ -36,6 +36,13 @@ export const dict = {
     "c.eyebrow": "LET'S CONNECT", "c.title1": "We'd love to", "c.title2": "hear from you.",
     "c.visit": "Visit our store", "c.call": "Call us", "c.soonPhone": "Phone number coming soon", "c.wa": "WhatsApp", "c.chat": "Chat with us",
     "c.name": "Your name", "c.phone": "Phone number", "c.msg": "How can we help?", "c.send": "Send enquiry ↗", "c.sending": "Sending…",
+    "fb.nav": "Give feedback", "fb.eyebrow": "YOUR OPINION MATTERS", "fb.title1": "How did we", "fb.title2": "do?",
+    "fb.intro": "Tell us what you liked or what we can improve. It takes less than a minute.",
+    "fb.rate": "Your rating", "fb.r1": "Poor", "fb.r2": "Fair", "fb.r3": "Good", "fb.r4": "Very good", "fb.r5": "Excellent",
+    "fb.name": "Your name (optional)", "fb.phone": "Mobile number (optional)", "fb.msg": "Your feedback (optional)",
+    "fb.send": "Send feedback", "fb.sending": "Sending…", "fb.needRating": "Please tap a star to rate us.",
+    "fb.thanks": "Thank you!", "fb.thanksText": "Your feedback helps us serve you better.",
+    "fb.google": "Also rate us on Google", "fb.shop": "Continue shopping",
     "f.tag": "Your neighbourhood destination for groceries and everyday essentials.", "f.explore": "Explore", "f.connect": "Connect", "f.rights": "All rights reserved."
   },
   hi: {
@@ -74,6 +81,13 @@ export const dict = {
     "c.eyebrow": "संपर्क करें", "c.title1": "हमें आपसे", "c.title2": "बात करके खुशी होगी।",
     "c.visit": "दुकान पर आएँ", "c.call": "कॉल करें", "c.soonPhone": "फ़ोन नंबर जल्द उपलब्ध", "c.wa": "व्हाट्सऐप", "c.chat": "चैट करें",
     "c.name": "आपका नाम", "c.phone": "फ़ोन नंबर", "c.msg": "हम कैसे मदद करें?", "c.send": "संदेश भेजें ↗", "c.sending": "भेज रहे हैं…",
+    "fb.nav": "फीडबैक दें", "fb.eyebrow": "आपकी राय ज़रूरी है", "fb.title1": "हमारी सेवा", "fb.title2": "कैसी लगी?",
+    "fb.intro": "बताइए आपको क्या अच्छा लगा या हम क्या सुधारें। एक मिनट से कम लगेगा।",
+    "fb.rate": "आपकी रेटिंग", "fb.r1": "खराब", "fb.r2": "ठीक-ठाक", "fb.r3": "अच्छा", "fb.r4": "बहुत अच्छा", "fb.r5": "शानदार",
+    "fb.name": "आपका नाम (ज़रूरी नहीं)", "fb.phone": "मोबाइल नंबर (ज़रूरी नहीं)", "fb.msg": "आपका फीडबैक (ज़रूरी नहीं)",
+    "fb.send": "फीडबैक भेजें", "fb.sending": "भेज रहे हैं…", "fb.needRating": "कृपया रेटिंग के लिए एक स्टार दबाएँ।",
+    "fb.thanks": "धन्यवाद!", "fb.thanksText": "आपका फीडबैक हमें बेहतर सेवा देने में मदद करता है।",
+    "fb.google": "Google पर भी रेटिंग दें", "fb.shop": "खरीदारी जारी रखें",
     "f.tag": "आपके मोहल्ले की किराना दुकान, रोज़ की ज़रूरतों के लिए।", "f.explore": "देखें", "f.connect": "संपर्क", "f.rights": "सर्वाधिकार सुरक्षित।"
   }
 };

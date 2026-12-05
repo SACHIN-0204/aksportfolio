@@ -1,0 +1,7 @@
+name,category,price,unit,description,imageUrl,featured,inStock,active
+Basmati Rice,Staples,120,kg,Long-grain aromatic rice for everyday meals.,,yes,yes,yes
+Toor Dal,Staples,150,kg,Protein-rich split pigeon peas.,,yes,yes,yes
+Whole Wheat Atta,Staples,55,kg,Stone-ground flour for soft rotis.,,yes,yes,yes
+Turmeric Powder,Spices,45,100 g,Pure bright haldi.,,no,yes,yes
+Mustard Oil,Oils,180,litre,Cold-pressed oil for authentic flavour.,,no,yes,yes
+Tea Leaves,Beverages,90,250 g,Strong aromatic chai blend.,,no,no,yes
