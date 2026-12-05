@@ -10,6 +10,7 @@ function pickProduct(body = {}) {
   if (body.price !== undefined) out.price = body.price === "" || body.price === null ? null : Number(body.price);
   if (body.featured !== undefined) out.featured = Boolean(body.featured);
   if (body.active !== undefined) out.active = Boolean(body.active);
+  if (body.inStock !== undefined) out.inStock = Boolean(body.inStock);
   return out;
 }
 
@@ -18,7 +19,9 @@ export async function listProducts(req, res) {
   if (typeof req.query.category === "string" && req.query.category) filter.category = req.query.category;
   if (req.query.featured === "true") filter.featured = true;
   if (typeof req.query.q === "string" && req.query.q.trim()) filter.name = new RegExp(escapeRegex(req.query.q.trim().slice(0, 50)), "i");
-  const products = await Product.find(filter).sort({ featured: -1, createdAt: -1 }).limit(200);
+  const found = await Product.find(filter).sort({ featured: -1, createdAt: -1 }).limit(200);
+  // Out-of-stock items go to the end of the list (older products without the field count as in stock)
+  const products = [...found.filter(p => p.inStock !== false), ...found.filter(p => p.inStock === false)];
   res.json({ products });
 }
 

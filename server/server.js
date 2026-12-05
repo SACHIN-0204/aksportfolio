@@ -5,6 +5,7 @@ import { config } from "dotenv";
 import express from "express";
 import cors from "cors";
 import helmet from "helmet";
+import compression from "compression";
 import rateLimit from "express-rate-limit";
 import { connectDB } from "./config/db.js";
 import authRoutes from "./routes/authRoutes.js";
@@ -41,6 +42,7 @@ app.use(helmet({
 // CORS is only needed when the frontend runs on another origin (e.g. Vite dev server)
 const origins = (process.env.CLIENT_URL || "http://localhost:5173").split(",").map(s => s.trim());
 app.use(cors({ origin: origins }));
+app.use(compression()); // smaller responses = faster on slow mobile data
 app.use(express.json({ limit: "100kb" }));
 
 app.use("/api/auth/login", rateLimit({ windowMs: 15 * 60 * 1000, limit: 10, message: { message: "Too many login attempts. Try again later." } }));
@@ -58,6 +60,8 @@ app.use("/api", notFound);
 // Serve the built React app from the same server (run `npm run build` first)
 const dist = path.join(path.dirname(fileURLToPath(import.meta.url)), "../client/dist");
 if (fs.existsSync(dist)) {
+  // Vite file names change with every build, so they can be cached for a long time
+  app.use("/assets", express.static(path.join(dist, "assets"), { maxAge: "1y", immutable: true }));
   app.use(express.static(dist, { maxAge: "1h", index: false }));
   app.get("*", (_req, res) => res.sendFile(path.join(dist, "index.html")));
 } else {

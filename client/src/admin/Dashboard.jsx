@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import api from "../services/api";
 
-const emptyProduct = { name: "", category: "", description: "", imageUrl: "", price: "", unit: "", featured: false };
+const emptyProduct = { name: "", category: "", description: "", imageUrl: "", price: "", unit: "", featured: false, inStock: true };
 const emptyOffer = { title: "", description: "", priceLabel: "", imageUrl: "", expiresAt: "" };
 const errMsg = (e, fallback) => e.response?.data?.message || fallback;
 
@@ -52,7 +52,7 @@ export default function Dashboard() {
 
   function startEdit(p) {
     setEditingId(p._id);
-    setForm({ name: p.name, category: p.category, description: p.description || "", imageUrl: p.imageUrl || "", price: p.price ?? "", unit: p.unit || "", featured: p.featured });
+    setForm({ name: p.name, category: p.category, description: p.description || "", imageUrl: p.imageUrl || "", price: p.price ?? "", unit: p.unit || "", featured: p.featured, inStock: p.inStock !== false });
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
   function cancelEdit() { setEditingId(null); setForm(emptyProduct); }
@@ -108,6 +108,7 @@ export default function Dashboard() {
         <input placeholder="Unit (e.g. kg)" value={form.unit} onChange={setP("unit")}/>
         <input placeholder="Short description" value={form.description} onChange={setP("description")} maxLength="500"/>
         <label className="check-label"><input type="checkbox" checked={form.featured} onChange={e => setForm({ ...form, featured: e.target.checked })}/> Feature on homepage</label>
+        <label className="check-label"><input type="checkbox" checked={form.inStock} onChange={e => setForm({ ...form, inStock: e.target.checked })}/> In stock</label>
         <div className="form-actions">
           <button className="button button-primary" disabled={saving}>{saving ? "Saving..." : editingId ? "Save changes" : "Add product"}</button>
           {editingId && <button type="button" className="button button-outline" onClick={cancelEdit}>Cancel</button>}
@@ -118,9 +119,10 @@ export default function Dashboard() {
     <section className="admin-panel">
       <h2>Manage products ({products.length})</h2>
       {products.map(p => <div className="admin-row" key={p._id}>
-        <span><b>{p.name} {p.featured && <em className="badge">Featured</em>} {!p.active && <em className="badge muted">Hidden</em>}</b><small>{p.category}{p.price != null ? ` · ₹${p.price}${p.unit ? ` / ${p.unit}` : ""}` : ""}</small></span>
+        <span><b>{p.name} {p.featured && <em className="badge">Featured</em>} {!p.active && <em className="badge muted">Hidden</em>} {p.inStock === false && <em className="badge out">Out of stock</em>}</b><small>{p.category}{p.price != null ? ` · ₹${p.price}${p.unit ? ` / ${p.unit}` : ""}` : ""}</small></span>
         <div className="row-actions">
           <button className="mini-button" onClick={() => startEdit(p)}>Edit</button>
+          <button className="mini-button" onClick={() => run(() => api.put(`/products/${p._id}`, { inStock: p.inStock === false }), "Stock updated.", "Could not update stock.")}>{p.inStock === false ? "Back in stock" : "Out of stock"}</button>
           <button className="mini-button" onClick={() => toggleProduct(p, "featured")}>{p.featured ? "Unfeature" : "Feature"}</button>
           <button className="mini-button" onClick={() => toggleProduct(p, "active")}>{p.active ? "Hide" : "Show"}</button>
           <button className="delete-button" onClick={() => removeProduct(p._id)}>Delete</button>
