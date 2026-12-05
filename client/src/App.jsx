@@ -14,6 +14,7 @@ import Basket from "./pages/Basket";
 import Feedback from "./pages/Feedback";
 import { BasketProvider } from "./context/BasketContext";
 import { LangProvider } from "./context/LangContext";
+import { FeaturesProvider } from "./context/FeaturesContext";
 
 // Admin screens are only for the owner, so customers never download them.
 const AdminLogin = lazy(() => import("./admin/AdminLogin"));
@@ -21,7 +22,7 @@ const Dashboard = lazy(() => import("./admin/Dashboard"));
 
 function PublicLayout({ children }) { return <><Navbar/>{children}<Footer/><BottomBar/></>; }
 export default function App() {
-  return <LangProvider><BasketProvider><Suspense fallback={null}><Routes>
+  return <LangProvider><FeaturesProvider><BasketProvider><Suspense fallback={null}><Routes>
     <Route path="/" element={<PublicLayout><Home/></PublicLayout>}/>
     <Route path="/about" element={<PublicLayout><About/></PublicLayout>}/>
     <Route path="/products" element={<PublicLayout><Products/></PublicLayout>}/>
@@ -32,5 +33,5 @@ export default function App() {
     <Route path="/admin/login" element={<AdminLogin/>}/>
     <Route path="/admin" element={<ProtectedRoute><Dashboard/></ProtectedRoute>}/>
     <Route path="*" element={<PublicLayout><NotFound/></PublicLayout>}/>
-  </Routes></Suspense></BasketProvider></LangProvider>;
+  </Routes></Suspense></BasketProvider></FeaturesProvider></LangProvider>;
 }

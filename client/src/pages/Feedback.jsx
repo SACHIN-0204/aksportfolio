@@ -1,12 +1,15 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { Star, ExternalLink } from "lucide-react";
 import api from "../services/api";
 import { store } from "../config";
 import { useLang } from "../context/LangContext";
+import { useFeatures } from "../context/FeaturesContext";
 
 export default function Feedback() {
   const { t } = useLang();
+  const { markSeen } = useFeatures();
+  useEffect(() => { markSeen("feedback"); }, []); // opening the page clears its dot, even from the QR code or a shared link
   const [rating, setRating] = useState(0);
   const [hover, setHover] = useState(0);
   const [form, setForm] = useState({ name: "", phone: "", message: "", website: "" });

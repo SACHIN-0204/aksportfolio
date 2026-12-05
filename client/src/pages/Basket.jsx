@@ -3,12 +3,15 @@ import { Link } from "react-router-dom";
 import { Minus, Plus, MessageCircle, Trash2, RotateCcw, Store, Truck } from "lucide-react";
 import { useBasket } from "../context/BasketContext";
 import { useLang } from "../context/LangContext";
+import { useFeatures } from "../context/FeaturesContext";
+import NewDot from "../components/NewDot";
 import { store } from "../config";
 import ProductArt from "../components/ProductArt";
 
 export default function Basket() {
   const { items, total, hasUnpriced, setQty, clear, lastOrder, repeatLastOrder, saveLastOrder, profile, setProfile } = useBasket();
   const { t } = useLang();
+  const { markSeen } = useFeatures();
   const [mode, setMode] = useState("pickup");
   const [pay, setPay] = useState("cash");
   const [form, setForm] = useState(profile);
@@ -35,7 +38,7 @@ export default function Basket() {
     <span className="eyebrow">{t("b.eyebrow")}</span>
     <h1 className="page-title">{t("b.title1")} <em>{t("b.title2")}</em></h1>
     {!items.length ? <div className="empty-products">{t("b.empty")} <Link className="text-link" to="/products">{t("b.browse")}</Link>
-      {lastOrder.length > 0 && <div><button className="button button-primary repeat-btn" onClick={repeatLastOrder}><RotateCcw size={16}/> {t("b.repeat")} ({lastOrder.length} {t("b.repeatHint")})</button></div>}
+      {lastOrder.length > 0 && <div><button className="button button-primary repeat-btn has-dot" onClick={() => { markSeen("repeatOrder"); repeatLastOrder(); }}><RotateCcw size={16}/> {t("b.repeat")} ({lastOrder.length} {t("b.repeatHint")})<NewDot id="repeatOrder"/></button></div>}
     </div> :
     <div className="basket-layout">
       <div>{items.map(i => <div className="basket-row" key={i.id}>
